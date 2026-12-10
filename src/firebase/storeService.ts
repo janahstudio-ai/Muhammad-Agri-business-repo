@@ -61,13 +61,18 @@ export function generateTrackingCode(): string {
   return code;
 }
 
+const ADMIN_EMAIL_ALLOWLIST = new Set([
+  'rukanali939@gmail.com',
+  'janahstudio.ai@gmail.com',
+]);
+
 export async function checkIsAdminUser(
   uid: string,
   email: string | null,
   emailVerified: boolean
 ): Promise<boolean> {
   if (!emailVerified) return false;
-  if ((email || '').toLowerCase() === 'rukanali939@gmail.com') {
+  if (ADMIN_EMAIL_ALLOWLIST.has((email || '').trim().toLowerCase())) {
     return true;
   }
   try {

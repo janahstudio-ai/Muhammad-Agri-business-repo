@@ -8,7 +8,7 @@ This application uses **Firebase Authentication (Google Sign-In)** and **Cloud F
 - **Google Authentication**: Used exclusively for secure Admin access (no hardcoded admin passwords in frontend code).
 
 ## 2. Admin Access Configuration
-- By default, the verified Google account configured during provisioning (`rukanali939@gmail.com`) is authorized as the owner admin in `firestore.rules`.
+- By default, the verified Google owner/admin accounts (`rukanali939@gmail.com` and `janahstudio.ai@gmail.com`) are authorized in `firestore.rules`.
 - To authorize additional administrators, create a document at `/admins/{uid}` with fields:
   - `email`: string
   - `displayName`: string

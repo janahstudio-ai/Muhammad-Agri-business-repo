@@ -1,7 +1,7 @@
 # Security Specification: Muhammad Agri Business
 
 ## 1. Data Invariants
-1. **Admin Authority**: Only verified Google-authenticated administrators (`rukanali939@gmail.com` or UID present in `/admins/{uid}` with `email_verified == true`) can create, edit, or delete categories, products, and store/payment settings, or read/manage customer orders and payment receipts.
+1. **Admin Authority**: Only verified Google-authenticated administrators (`rukanali939@gmail.com`, `janahstudio.ai@gmail.com`, or UID present in `/admins/{uid}` with `email_verified == true`) can create, edit, or delete categories, products, and store/payment settings, or read/manage customer orders and payment receipts.
 2. **PII Isolation**: Customer PII (`customerName`, `mobile`, `whatsapp`, `address`, `notes`) in `/orders/{orderId}` and payment screenshots in `/orderReceipts/{orderId}` are strictly restricted to `isAdmin()` for both `get` and `list`.
 3. **Real-Time Tracking Separation**: Public shipment tracking operates exclusively on `/orderTracking/{trackingCode}` via single-document `get` (no public `list`) and excludes customer names, phone numbers, street addresses, and receipts.
 4. **Payment Integrity**: Manual transfers (`bank_transfer`, `easypaisa`, `jazzcash`) created by customers must initialize with `paymentStatus: 'awaiting_verification'` and `orderStatus: 'pending'`. Customers can never self-verify payments (`verified` / `paid`) or alter order status.
