@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-forest: #075B20;
+    --color-fresh: #38A923;
+    --color-mist: #EAF5E5;
+    --color-walnut: #8B542C;
+    --color-ink: #18351E;
+    --color-paper: #FAFBF8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] body {
+    font-family: "Noto Naskh Arabic", "Gulzar", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.85;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[dir="ltr"] body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  html[dir="rtl"] button,
+  html[dir="rtl"] a,
+  html[dir="rtl"] input,
+  html[dir="rtl"] select,
+  html[dir="rtl"] textarea,
+  html[dir="rtl"] label {
+    font-family: "Noto Naskh Arabic", system-ui, sans-serif;
+    line-height: 1.75;
+    overflow: visible;
+  }
+
+  .font-urdu-display {
+    font-family: "Noto Nastaliq Urdu", "Gulzar", "Noto Naskh Arabic", serif;
+    line-height: 2.3;
+    overflow: visible;
+  }
+
+  .font-urdu-body {
+    font-family: "Noto Naskh Arabic", "Gulzar", sans-serif;
+    line-height: 1.85;
+    overflow: visible;
+  }
+
+  .font-en-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

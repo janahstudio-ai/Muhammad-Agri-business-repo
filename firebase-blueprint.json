@@ -1,0 +1,317 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account metadata for Muhammad Agri Business.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified administrator email address."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Administrator display name."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "manager"],
+          "description": "Administrator role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Bilingual product category manageable from the admin dashboard.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "nameUr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "descriptionUr": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "descriptionEn": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["slug", "nameUr", "nameEn", "descriptionUr", "descriptionEn", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Agricultural or walnut product with bilingual copy, package sizes, and stock.",
+      "type": "object",
+      "properties": {
+        "categoryId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "categorySlug": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "nameUr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "descriptionUr": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "descriptionEn": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "originUr": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "originEn": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "images": {
+          "type": "array",
+          "description": "Up to 8 product image URLs or compressed data URIs."
+        },
+        "variants": {
+          "type": "array",
+          "description": "Up to 8 package weight variants with labelUr, labelEn, weightGrams, pricePkr, stock."
+        },
+        "basePricePkr": {
+          "type": "number"
+        },
+        "totalStock": {
+          "type": "number"
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["categoryId", "categorySlug", "nameUr", "nameEn", "descriptionUr", "descriptionEn", "originUr", "originEn", "images", "variants", "basePricePkr", "totalStock", "isFeatured", "isDemo", "isActive", "createdAt", "updatedAt"]
+    },
+    "PublicStoreSettings": {
+      "title": "PublicStoreSettings",
+      "description": "Storefront appearance, contact info, delivery rates, and hero content.",
+      "type": "object",
+      "properties": {
+        "brandNameUr": { "type": "string", "maxLength": 120 },
+        "brandNameEn": { "type": "string", "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 350000 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "facebookUrl": { "type": "string", "maxLength": 240 },
+        "instagramUrl": { "type": "string", "maxLength": 240 },
+        "deliveryChargesPkr": { "type": "number" },
+        "freeDeliveryThresholdPkr": { "type": "number" },
+        "estimatedDeliveryNoteUr": { "type": "string", "maxLength": 180 },
+        "estimatedDeliveryNoteEn": { "type": "string", "maxLength": 180 },
+        "activeProvinces": { "type": "array" },
+        "heroHeadlineUr": { "type": "string", "maxLength": 160 },
+        "heroHeadlineEn": { "type": "string", "maxLength": 160 },
+        "heroSubtitleUr": { "type": "string", "maxLength": 320 },
+        "heroSubtitleEn": { "type": "string", "maxLength": 320 },
+        "heroImageUrl": { "type": "string", "maxLength": 350000 },
+        "topBarNoticeUr": { "type": "string", "maxLength": 200 },
+        "topBarNoticeEn": { "type": "string", "maxLength": 200 },
+        "aboutStoryUr": { "type": "string", "maxLength": 1500 },
+        "aboutStoryEn": { "type": "string", "maxLength": 1500 },
+        "defaultLanguage": { "type": "string", "enum": ["ur", "en"] },
+        "isDemoNoticeActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandNameUr", "brandNameEn", "logoUrl", "phone", "whatsapp", "email", "facebookUrl", "instagramUrl", "deliveryChargesPkr", "freeDeliveryThresholdPkr", "estimatedDeliveryNoteUr", "estimatedDeliveryNoteEn", "activeProvinces", "heroHeadlineUr", "heroHeadlineEn", "heroSubtitleUr", "heroSubtitleEn", "heroImageUrl", "topBarNoticeUr", "topBarNoticeEn", "aboutStoryUr", "aboutStoryEn", "defaultLanguage", "isDemoNoticeActive", "updatedAt"]
+    },
+    "PaymentAccountsSettings": {
+      "title": "PaymentAccountsSettings",
+      "description": "Configurable COD, Direct Bank Transfer, Easypaisa, and JazzCash payment instructions.",
+      "type": "object",
+      "properties": {
+        "codEnabled": { "type": "boolean" },
+        "bankEnabled": { "type": "boolean" },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "bankAccountTitle": { "type": "string", "maxLength": 120 },
+        "bankAccountNumber": { "type": "string", "maxLength": 64 },
+        "bankIban": { "type": "string", "maxLength": 64 },
+        "easypaisaEnabled": { "type": "boolean" },
+        "easypaisaTitle": { "type": "string", "maxLength": 120 },
+        "easypaisaNumber": { "type": "string", "maxLength": 40 },
+        "jazzcashEnabled": { "type": "boolean" },
+        "jazzcashTitle": { "type": "string", "maxLength": 120 },
+        "jazzcashNumber": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["codEnabled", "bankEnabled", "bankName", "bankAccountTitle", "bankAccountNumber", "bankIban", "easypaisaEnabled", "easypaisaTitle", "easypaisaNumber", "jazzcashEnabled", "jazzcashTitle", "jazzcashNumber", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order containing PII, itemized cart, and manual payment reference. Strictly admin-readable.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "pattern": "^MAB-[A-Z0-9]{6,10}$", "maxLength": 20 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "whatsapp": { "type": "string", "maxLength": 24 },
+        "province": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 360 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bank_transfer", "easypaisa", "jazzcash"] },
+        "transactionRef": { "type": "string", "maxLength": 120 },
+        "hasReceipt": { "type": "boolean" },
+        "items": { "type": "array", "description": "Up to 25 line items." },
+        "subtotalPkr": { "type": "number" },
+        "deliveryChargePkr": { "type": "number" },
+        "totalPkr": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "awaiting_verification", "verified", "rejected"] },
+        "orderStatus": { "type": "string", "enum": ["pending", "confirmed", "packing", "shipped", "delivered", "cancelled"] },
+        "courierNoteUr": { "type": "string", "maxLength": 240 },
+        "courierNoteEn": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "customerName", "mobile", "whatsapp", "province", "city", "address", "notes", "paymentMethod", "transactionRef", "hasReceipt", "items", "subtotalPkr", "deliveryChargePkr", "totalPkr", "paymentStatus", "orderStatus", "courierNoteUr", "courierNoteEn", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Public non-PII shipment tracking projection keyed by random trackingCode.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "pattern": "^MAB-[A-Z0-9]{6,10}$", "maxLength": 20 },
+        "orderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "province": { "type": "string", "maxLength": 64 },
+        "city": { "type": "string", "maxLength": 80 },
+        "itemCount": { "type": "number" },
+        "totalPkr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bank_transfer", "easypaisa", "jazzcash"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "awaiting_verification", "verified", "rejected"] },
+        "orderStatus": { "type": "string", "enum": ["pending", "confirmed", "packing", "shipped", "delivered", "cancelled"] },
+        "courierNoteUr": { "type": "string", "maxLength": 240 },
+        "courierNoteEn": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "orderId", "province", "city", "itemCount", "totalPkr", "paymentMethod", "paymentStatus", "orderStatus", "courierNoteUr", "courierNoteEn", "createdAt", "updatedAt"]
+    },
+    "OrderReceipt": {
+      "title": "OrderReceipt",
+      "description": "Isolated payment receipt screenshot attachment for an order. Strictly admin-readable.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "receiptDataUrl": { "type": "string", "maxLength": 450000 },
+        "fileName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "receiptDataUrl", "fileName", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer contact inquiry submitted via the Contact page. Strictly admin-readable.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "minLength": 3, "maxLength": 1200 },
+        "channelPreference": { "type": "string", "enum": ["both", "whatsapp", "email"] },
+        "status": { "type": "string", "enum": ["new", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "email", "message", "channelPreference", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Verified admin profiles for role-based access control."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories shown in the storefront and managed by admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront product catalog managed by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PublicStoreSettings" },
+      "description": "Public storefront and payment account settings documents ('public' and 'paymentAccounts')."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer orders containing PII and payment references, accessible only to admins."
+    },
+    "/orderTracking/{trackingCode}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Public non-PII tracking records allowing customers with a tracking code to follow status in real time."
+    },
+    "/orderReceipts/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderReceipt" },
+      "description": "Customer-uploaded payment receipt images isolated from public reads and accessible only to admins."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer contact inquiries containing PII, strictly readable and manageable only by verified admins."
+    }
+  }
+}

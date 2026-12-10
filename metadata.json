@@ -1,0 +1,8 @@
+{
+  "name": "Muhammad Agri Business",
+  "description": "A premium, bilingual Urdu-first e-commerce platform offering high-quality organic walnuts, seeds and agricultural products across Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
